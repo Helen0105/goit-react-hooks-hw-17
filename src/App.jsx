@@ -11,9 +11,9 @@ function App() {
     return savedContacts ? JSON.parse(savedContacts) : [];
   });
 
-  const [name, setName] = useState("");
+  // const [name, setName] = useState("");
 
-  const [number, setNumber] = useState("");
+  // const [number, setNumber] = useState("");
 
   const [filter, setFilter] = useState("");
 
@@ -21,21 +21,24 @@ function App() {
     localStorage.setItem("contacts", JSON.stringify(contacts));
   }, [contacts]);
 
-  const handleNameChange = (event) => {
-    setName(event.target.value);
-  };
+  // const handleNameChange = (event) => {
+  //   setName(event.target.value);
+  // };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+  // const handleSubmit = (name, number) => {
+  //   const existingContact = contacts.find(
+  //     (contact) => contact.name.toLowerCase() === name.toLowerCase(),
+  //   );
 
-const existingContact = contacts.find(
-  (contact) => contact.name.toLowerCase() === name.toLowerCase()
-);
+    const addContact = (name, number) => {
+    const existingContact = contacts.find(
+      (contact) => contact.name.toLowerCase() === name.toLowerCase(),
+    );
 
-if (existingContact) {
-  alert(`${name} is already in contacts.`);
-  return;
-}
+    if (existingContact) {
+      alert(`${name} is already in contacts.`);
+      return;
+    }
     const newContact = {
       id: nanoid(),
 
@@ -46,14 +49,14 @@ if (existingContact) {
 
     setContacts([...contacts, newContact]);
 
-    setName("");
+    // setName("");
 
-    setNumber("");
+    // setNumber("");
   };
 
-  const handleNumberChange = (event) => {
-    setNumber(event.target.value);
-  };
+  // const handleNumberChange = (event) => {
+  //   setNumber(event.target.value);
+  // };
 
   const handleFilterChange = (event) => {
     setFilter(event.target.value);
@@ -67,17 +70,11 @@ if (existingContact) {
     <>
       <h1>Phonebook</h1>
 
-     <ContactForm
-  name={name}
-  number={number}
-  handleNameChange={handleNameChange}
-  handleNumberChange={handleNumberChange}
-  handleSubmit={handleSubmit}
-/>
+      <ContactForm addContact={addContact} />
 
-<ContactList contacts={filteredContacts} />
+      <ContactList contacts={filteredContacts} />
 
-<Filter filter={filter} handleFilterChange={handleFilterChange} />
+      <Filter filter={filter} handleFilterChange={handleFilterChange} />
     </>
   );
 }

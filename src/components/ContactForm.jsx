@@ -1,10 +1,24 @@
-function ContactForm({
-  name,
-  number,
-  handleNameChange,
-  handleNumberChange,
-  handleSubmit,
-}) {
+import { useState } from "react";
+
+function ContactForm({ addContact }) {
+  const [name, setName] = useState("");
+  const [number, setNumber] = useState("");
+
+  const handleNameChange = (event) => {
+    setName(event.target.value);
+  };
+
+  const handleNumberChange = (event) => {
+    setNumber(event.target.value);
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    addContact(name, number);
+
+    setName("");
+    setNumber("");
+  };
   return (
     <form onSubmit={handleSubmit}>
       <label>
