@@ -19,6 +19,8 @@ function ContactForm({ addContact }) {
     setName("");
     setNumber("");
   };
+
+ 
   return (
     <form onSubmit={handleSubmit}>
       <label>

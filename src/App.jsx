@@ -1,9 +1,11 @@
+
 import { useState, useEffect } from "react";
 import "./App.css";
 import { nanoid } from "nanoid";
 import ContactForm from "./components/ContactForm";
 import ContactList from "./components/ContactList";
 import Filter from "./components/Filter";
+
 function App() {
   const [contacts, setContacts] = useState(() => {
     const savedContacts = localStorage.getItem("contacts");
@@ -30,7 +32,7 @@ function App() {
   //     (contact) => contact.name.toLowerCase() === name.toLowerCase(),
   //   );
 
-    const addContact = (name, number) => {
+  const addContact = (name, number) => {
     const existingContact = contacts.find(
       (contact) => contact.name.toLowerCase() === name.toLowerCase(),
     );
@@ -39,11 +41,10 @@ function App() {
       alert(`${name} is already in contacts.`);
       return;
     }
+
     const newContact = {
       id: nanoid(),
-
       name: name,
-
       number: number,
     };
 
@@ -52,6 +53,10 @@ function App() {
     // setName("");
 
     // setNumber("");
+  };
+
+  const handleDelete = (contactId) => {
+    setContacts(contacts.filter((contact) => contact.id !== contactId));
   };
 
   // const handleNumberChange = (event) => {
@@ -72,9 +77,12 @@ function App() {
 
       <ContactForm addContact={addContact} />
 
-      <ContactList contacts={filteredContacts} />
-
       <Filter filter={filter} handleFilterChange={handleFilterChange} />
+
+      <ContactList
+        contacts={filteredContacts}
+        handleDelete={handleDelete}
+      />
     </>
   );
 }
